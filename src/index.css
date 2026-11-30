@@ -3,8 +3,8 @@
 @theme {
   --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
-  --color-brand: #E63B19;
-  --color-brand-hover: #C82F11;
+  --color-brand: #DF1B72;
+  --color-brand-hover: #BE185D;
 }
 
 @layer base {
@@ -12,6 +12,7 @@
     font-family: var(--font-sans);
     color: #18181b;
     background-color: #fafafa;
+    scroll-behavior: smooth;
   }
 
   h1, h2, h3, h4, .font-display {

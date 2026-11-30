@@ -1,123 +1,179 @@
 import { useState } from 'react';
-import {
-  ArrowRight,
-  CheckCircle2,
-  ShieldCheck,
-} from 'lucide-react';
-import { GiftMark } from './components/GiftMark';
+import { ArrowRight, Search, ShoppingBag } from 'lucide-react';
 import { SampleCardImage } from './components/SampleCardImage';
 import { CountdownTimer } from './components/CountdownTimer';
+import { ProductGrid } from './components/ProductGrid';
 import { ModalDialog, type LegalDocType } from './components/ModalDialog';
-import { BEAUTY_BOX_BANNER_IMAGE, GIRL_HERO_IMAGE } from './data/samples';
+import { GIRL_HERO_IMAGE } from './data/samples';
 
 const OFFER_REDIRECT_URL = 'https://appcomplete.org/sl/v186r';
 
 export default function App() {
   const [activeLegalDoc, setActiveLegalDoc] = useState<LegalDocType>(null);
+  const [showSearch, setShowSearch] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const handleOpenSearch = () => {
+    setShowSearch(true);
+    const el = document.getElementById('samples-grid');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   return (
     <div className="min-h-screen flex flex-col justify-between bg-[#FAFAFA] text-zinc-900">
-      <main className="flex-1 flex flex-col items-center justify-center px-4 sm:px-6 py-8 sm:py-12">
-        <div className="w-full max-w-[900px] mx-auto text-center">
-          {/* Reference Brand Mark & Hero Copy */}
-          <GiftMark />
+      {/* Slim 3-Zone Editorial Top Bar matching reference */}
+      <header className="sticky top-0 z-40 h-14 bg-white/95 backdrop-blur-sm border-b border-zinc-200/80 px-4 sm:px-6">
+        <div className="max-w-7xl mx-auto h-full flex items-center justify-between gap-8">
+          <nav
+            aria-label="Primary sections"
+            className="flex items-center gap-5 text-xs sm:text-sm font-medium text-zinc-600"
+          >
+            <a
+              href="#samples-grid"
+              className="hover:text-zinc-950 hover:underline underline-offset-4 whitespace-nowrap shrink-0 transition-colors"
+            >
+              Samples
+            </a>
+            <a
+              href="#samples-grid"
+              onClick={() => setSearchQuery('Perfume')}
+              className="hidden sm:inline hover:text-zinc-950 hover:underline underline-offset-4 whitespace-nowrap shrink-0 transition-colors"
+            >
+              Fragrances
+            </a>
+            <a
+              href="#samples-grid"
+              onClick={() => setSearchQuery('Sephora')}
+              className="hidden md:inline hover:text-zinc-950 hover:underline underline-offset-4 whitespace-nowrap shrink-0 transition-colors"
+            >
+              Beauty Sets
+            </a>
+            <a
+              href="#samples-grid"
+              onClick={() => setSearchQuery('')}
+              className="hidden md:inline hover:text-zinc-950 hover:underline underline-offset-4 whitespace-nowrap shrink-0 transition-colors"
+            >
+              All 30 Items
+            </a>
+          </nav>
 
+          <a
+            href="#top"
+            className="font-display text-lg sm:text-xl font-black tracking-tight uppercase whitespace-nowrap shrink-0"
+            aria-label="Free Samples Home"
+          >
+            <span className="text-zinc-950">Free</span>
+            <span className="text-[#DF1B72]">Samples</span>
+          </a>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={handleOpenSearch}
+              aria-label="Search free samples"
+              className="p-2 rounded-lg text-zinc-700 hover:text-zinc-950 hover:bg-zinc-100 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DF1B72]"
+            >
+              <Search className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
+            </button>
+            <a
+              href={OFFER_REDIRECT_URL}
+              rel="noopener noreferrer"
+              aria-label="Claim selected sample"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#DF1B72] hover:bg-[#BE185D] text-white font-display text-xs font-bold uppercase tracking-wide whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DF1B72] focus-visible:ring-offset-2"
+            >
+              <ShoppingBag className="w-3.5 h-3.5" aria-hidden="true" />
+              <span className="hidden sm:inline">Claim</span>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <main id="top" className="flex-1 flex flex-col items-center px-3 sm:px-6 pt-4 sm:pt-6">
+        {/* Full-Width Panoramic Hero Banner: User's Previous Girl + Reference Right Showcase */}
+        <section
+          aria-label="Featured sample promotion"
+          className="w-full max-w-6xl mx-auto bg-white rounded-3xl border border-zinc-200/80 shadow-[0_18px_48px_-14px_rgba(24,24,27,0.08)] overflow-hidden"
+        >
+          <a
+            href={OFFER_REDIRECT_URL}
+            rel="noopener noreferrer"
+            aria-label="Choose a free product with zero obligations"
+            className="grid grid-cols-1 md:grid-cols-12 items-stretch bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DF1B72] focus-visible:ring-inset"
+          >
+            {/* Left: The girl portrait added before */}
+            <div className="md:col-span-5 relative bg-white h-[260px] sm:h-[310px] md:h-auto overflow-hidden">
+              <SampleCardImage
+                src={GIRL_HERO_IMAGE}
+                alt="Smiling woman holding a pink glass fragrance sample bottle"
+                fallbackTitle="Free Fragrance Sample"
+                className="w-full h-full object-cover object-top"
+              />
+              <div
+                className="hidden md:block absolute inset-y-0 right-0 w-16 bg-gradient-to-r from-transparent via-white/50 to-white pointer-events-none"
+                aria-hidden="true"
+              />
+            </div>
+
+            {/* Right: Pink powder burst + beauty products + Choose a Free Product callout */}
+            <div className="md:col-span-7 bg-white flex items-end justify-center pt-3 sm:pt-4 px-2 sm:px-4">
+              <SampleCardImage
+                src="/assets/hero_right_showcase.png"
+                alt="Pink powder splash behind Aura Parfum, serum, lipstick, and pink tumbler with Choose a Free Product With Zero Obligations callout"
+                fallbackTitle="Choose a Free Product With Zero Obligations"
+                className="w-full h-auto max-h-[380px] object-contain object-bottom block"
+              />
+            </div>
+          </a>
+        </section>
+
+        {/* Eligibility Copy + Obsidian & Pink Countdown Timer + Primary Claim Button */}
+        <section className="w-full max-w-4xl mx-auto text-center mt-8 sm:mt-10 px-2">
           <h1
-            className="mt-5 font-display font-extrabold tracking-tight text-zinc-900 mx-auto max-w-xl leading-[1.08]"
+            className="font-display font-extrabold tracking-tight text-zinc-900 mx-auto max-w-2xl leading-[1.1]"
             style={{
-              fontSize: 'clamp(2rem, 3.8vw, 3rem)',
+              fontSize: 'clamp(1.75rem, 3.2vw, 2.5rem)',
               textWrap: 'balance',
             }}
           >
-            Free samples, delivered to your door
+            You May Be Eligible For A Free Sample
           </h1>
 
-          <p className="mt-3 text-[15px] sm:text-base leading-relaxed text-zinc-600 max-w-lg mx-auto">
+          <p className="mt-2.5 text-[15px] sm:text-base leading-relaxed text-zinc-600 max-w-lg mx-auto">
             You have the chance to receive real products from real brands — no credit card, no
             catch.
-            <br className="hidden sm:inline" /> We find the freebies, you just claim them.
           </p>
 
-          {/* Focused Sweepstakes Card */}
-          <div className="mt-7 sm:mt-8 bg-white rounded-2xl border border-zinc-200/90 shadow-[0_16px_44px_-14px_rgba(24,24,27,0.1)] overflow-hidden text-left">
-            {/* Dual Visual Showcase: Girl with Sample + Luxury Beauty Samples Studio Box */}
-            <div className="grid grid-cols-1 md:grid-cols-12 border-b border-zinc-200/80">
-              <div className="md:col-span-5 bg-zinc-100 h-[240px] sm:h-[270px] md:h-[300px] overflow-hidden border-b md:border-b-0 md:border-r border-zinc-200/80">
-                <SampleCardImage
-                  src={GIRL_HERO_IMAGE}
-                  alt="Smiling woman holding a pink glass fragrance sample bottle"
-                  fallbackTitle="Free Fragrance Sample"
-                  className="w-full h-full object-cover object-center"
-                />
-              </div>
-
-              <div className="md:col-span-7 bg-[#F5F2EE] h-[240px] sm:h-[270px] md:h-[300px] overflow-hidden">
-                <SampleCardImage
-                  src={BEAUTY_BOX_BANNER_IMAGE}
-                  alt="Luxury beauty and fragrance sample collection arranged next to a white gift box with a crimson ribbon"
-                  fallbackTitle="Luxury Beauty & Skincare Samples"
-                  className="w-full h-full object-cover object-center"
-                />
-              </div>
-            </div>
-
-            {/* Direct Sweepstakes Claim Action */}
-            <div className="p-6 sm:p-8">
-              <div className="text-center max-w-xl mx-auto">
-                <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-medium text-zinc-500">
-                  <span className="font-semibold text-zinc-900">US Residents 18+</span>
-                  <span aria-hidden="true">·</span>
-                  <span>Limited Weekly Drop</span>
-                  <span aria-hidden="true">·</span>
-                  <span className="font-semibold text-[#C82F11] tabular-nums">
-                    $0.00 Total Cost
-                  </span>
-                </div>
-
-                <h2
-                  className="mt-2 font-display text-xl sm:text-2xl font-bold tracking-tight text-zinc-900"
-                  style={{ textWrap: 'balance' }}
-                >
-                  You May Be Eligible For A Luxury Beauty &amp; Fragrance Sample Box
-                </h2>
-
-                {/* Split-Flap Countdown Timer */}
-                <div className="flex justify-center">
-                  <CountdownTimer />
-                </div>
-
-                <div>
-                  <a
-                    href={OFFER_REDIRECT_URL}
-                    rel="noopener noreferrer"
-                    className="w-full sm:w-auto min-w-[280px] h-14 px-10 inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#E63B19] hover:bg-[#C82F11] active:scale-[0.99] text-white font-display font-bold text-base sm:text-lg transition-all duration-150 shadow-sm whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E63B19] focus-visible:ring-offset-2"
-                  >
-                    <span>Claim Free Samples</span>
-                    <ArrowRight className="w-5 h-5 shrink-0" />
-                  </a>
-                </div>
-
-                <div className="mt-5 pt-4 border-t border-zinc-100 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-zinc-500">
-                  <span className="inline-flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                    <span>No credit card needed</span>
-                  </span>
-                  <span aria-hidden="true">·</span>
-                  <span>Free US shipping</span>
-                  <span aria-hidden="true">·</span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <ShieldCheck className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
-                    <span>1 claim per household</span>
-                  </span>
-                </div>
-              </div>
-            </div>
+          <div className="mt-6 flex justify-center">
+            <CountdownTimer />
           </div>
+
+          <div className="mt-6 flex justify-center">
+            <a
+              href={OFFER_REDIRECT_URL}
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto min-w-[280px] h-14 px-10 inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#DF1B72] hover:bg-[#BE185D] active:scale-[0.99] text-white font-display font-bold text-base sm:text-lg transition-all duration-150 shadow-[0_12px_28px_-8px_rgba(223,27,114,0.45)] whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DF1B72] focus-visible:ring-offset-2"
+            >
+              <span>Claim Free Samples</span>
+              <ArrowRight className="w-5 h-5 shrink-0" />
+            </a>
+          </div>
+        </section>
+
+        <div className="w-full mt-10">
+          <ProductGrid
+            offerUrl={OFFER_REDIRECT_URL}
+            searchQuery={searchQuery}
+            onSearchChange={setSearchQuery}
+            showSearch={showSearch}
+            onCloseSearch={() => setShowSearch(false)}
+          />
         </div>
       </main>
 
       <footer className="py-5 px-4 sm:px-6 text-center text-xs text-zinc-500 border-t border-zinc-200/70 bg-white">
-        <div className="max-w-[900px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
           <span>
             US Residents 18+ only · No purchase necessary · While supplies last
           </span>

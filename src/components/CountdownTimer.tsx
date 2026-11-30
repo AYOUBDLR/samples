@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { Clock } from 'lucide-react';
 
-const INITIAL_SECONDS = 23 * 3600 + 59 * 60 + 12;
+const INITIAL_SECONDS = 23 * 3600 + 53 * 60 + 51;
 
 export function CountdownTimer() {
   const [secondsLeft, setSecondsLeft] = useState<number>(() => {
@@ -50,45 +50,54 @@ export function CountdownTimer() {
   const pad = (n: number) => String(n).padStart(2, '0');
 
   const units = [
-    { label: 'Days', value: pad(days), highlight: false },
-    { label: 'Hours', value: pad(hours), highlight: false },
-    { label: 'Mins', value: pad(minutes), highlight: false },
-    { label: 'Secs', value: pad(seconds), highlight: true },
+    { label: 'Days', value: pad(days) },
+    { label: 'Hours', value: pad(hours) },
+    { label: 'Mins', value: pad(minutes) },
+    { label: 'Secs', value: pad(seconds) },
   ];
 
   return (
     <div
-      className="my-5 w-full max-w-md mx-auto rounded-2xl bg-zinc-950 border border-zinc-800 px-4 py-4 sm:px-6 sm:py-4 text-center shadow-sm"
+      className="my-1 w-full max-w-xl mx-auto text-center"
       role="timer"
       aria-live="off"
       aria-label={`Limited drop ends in ${days} days, ${hours} hours, ${minutes} minutes, ${seconds} seconds`}
     >
-      <div className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold tracking-wide text-zinc-300">
-        <Clock className="w-3.5 h-3.5 text-[#FF6B4A] shrink-0" aria-hidden="true" />
+      <div className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold tracking-wide text-zinc-600 uppercase mb-3">
+        <Clock className="w-3.5 h-3.5 text-[#DF1B72] shrink-0" aria-hidden="true" />
         <span>Limited Drop Allocation Ends In</span>
       </div>
 
-      <div className="mt-3 grid grid-cols-4 gap-2 sm:gap-3">
-        {units.map((unit) => (
-          <div
-            key={unit.label}
-            className={`rounded-xl py-2.5 px-2 border flex flex-col items-center justify-center ${
-              unit.highlight
-                ? 'bg-[#C82F11] border-[#E63B19] text-white'
-                : 'bg-zinc-900 border-zinc-800 text-white'
-            }`}
-          >
-            <span className="font-display text-2xl sm:text-[28px] font-extrabold leading-none tabular-nums tracking-tight">
-              {unit.value}
-            </span>
-            <span
-              className={`mt-1 text-[11px] font-medium ${
-                unit.highlight ? 'text-white/90' : 'text-zinc-400'
-              }`}
-            >
-              {unit.label}
-            </span>
-          </div>
+      <div className="flex items-start justify-center gap-1 sm:gap-2.5">
+        {units.map((unit, index) => (
+          <Fragment key={unit.label}>
+            <div className="flex flex-col items-center">
+              <div className="flex items-center gap-1 sm:gap-1.5">
+                {unit.value.split('').map((digit, digitIdx) => (
+                  <div
+                    key={`${unit.label}-${digitIdx}`}
+                    className="w-9 h-12 sm:w-12 sm:h-14 rounded-xl bg-[#0B0B0F] shadow-[0_6px_14px_-4px_rgba(9,9,11,0.35)] border border-zinc-800 flex items-center justify-center"
+                  >
+                    <span className="font-display text-2xl sm:text-[32px] font-extrabold leading-none tabular-nums text-[#FF3E91]">
+                      {digit}
+                    </span>
+                  </div>
+                ))}
+              </div>
+              <span className="mt-1.5 text-[11px] font-semibold tracking-wide text-zinc-500 uppercase">
+                {unit.label}
+              </span>
+            </div>
+
+            {index < units.length - 1 && (
+              <span
+                className="font-display text-2xl sm:text-3xl font-black text-zinc-900 leading-[3rem] sm:leading-[3.5rem] px-0.5 select-none"
+                aria-hidden="true"
+              >
+                :
+              </span>
+            )}
+          </Fragment>
         ))}
       </div>
     </div>

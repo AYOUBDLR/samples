@@ -50,7 +50,7 @@ export function ModalDialog({ activeDoc, onClose }: ModalDialogProps) {
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="p-2 -mr-2 -mt-1 rounded-lg text-zinc-500 hover:text-zinc-900 hover:bg-zinc-100 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E63B19]"
+            className="p-2 -mr-2 -mt-1 rounded-lg text-zinc-500 hover:text-zinc-900 hover:bg-zinc-100 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DF1B72]"
           >
             <X className="w-4 h-4" />
           </button>
@@ -97,7 +97,7 @@ export function ModalDialog({ activeDoc, onClose }: ModalDialogProps) {
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 text-sm font-semibold text-white bg-zinc-900 hover:bg-zinc-800 rounded-lg transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E63B19]"
+            className="px-4 py-2 text-sm font-semibold text-white bg-zinc-900 hover:bg-zinc-800 rounded-lg transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DF1B72]"
           >
             Close
           </button>
