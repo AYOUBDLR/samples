@@ -6,7 +6,7 @@ import { ProductGrid } from './components/ProductGrid';
 import { ModalDialog, type LegalDocType } from './components/ModalDialog';
 import { GIRL_HERO_IMAGE } from './data/samples';
 
-const OFFER_REDIRECT_URL = 'https://appcomplete.org/sl/v186r';
+const OFFER_REDIRECT_URL = 'https://prizedirect.site/cl/i/1xjvlp';
 
 export default function App() {
   const [activeLegalDoc, setActiveLegalDoc] = useState<LegalDocType>(null);
